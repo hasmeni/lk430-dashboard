@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Wall Dashboard</title>
 <style>
-  /* ---- Chrome-38-safe CSS: NO custom properties (var), NO oklch, NO container queries ---- */
+  /* ---- Chrome-38-safe: NO custom properties (var), NO oklch, NO container queries ---- */
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
   html,body{height:100%;}
   body{
@@ -22,157 +22,167 @@
     height:100%;
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
-    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    padding:5vmin;
-    text-align:center;
+    padding:3.2vmin 3.6vmin 5vmin;
   }
-  .time{
-    font-size:26vmin;
-    font-weight:300;
-    line-height:0.95;
-    letter-spacing:-0.02em;
-  }
-  .time .ampm{font-size:7vmin;color:#8ea3b8;font-weight:400;margin-left:2vmin;letter-spacing:0;}
-  .date{
-    margin-top:1.5vmin;
-    font-size:6.5vmin;
-    font-weight:400;
-    color:#8ea3b8;
-  }
-  .weather{
-    margin-top:6vmin;
-    width:100%;
-    max-width:900px;
-    background:rgba(255,255,255,0.04);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:4vmin;
-    padding:4.5vmin 5vmin;
-    display:-webkit-box;display:-webkit-flex;display:flex;
-    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
-  }
-  .wx-now{
+
+  /* ---------- Top: clock + weather ---------- */
+  .top{
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
-  }
-  .wx-icon{font-size:17vmin;line-height:1;margin-right:5vmin;}
-  .wx-main{text-align:left;}
-  .wx-temp{font-size:15vmin;font-weight:300;line-height:0.9;}
-  .wx-temp .deg{color:#8ea3b8;}
-  .wx-cond{font-size:5.5vmin;color:#eef3f8;margin-top:0.5vmin;}
-  .wx-sub{font-size:4vmin;color:#8ea3b8;margin-top:1vmin;}
-  .wx-sub b{color:#eef3f8;font-weight:500;}
-  .forecast{
-    display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
-    border-top:1px solid rgba(255,255,255,0.08);
-    margin-top:3.5vmin;
-    padding-top:3.5vmin;
+    padding-bottom:2.4vmin;
+    border-bottom:1px solid rgba(255,255,255,0.08);
   }
-  .fc{
-    -webkit-box-flex:1;-webkit-flex:1;flex:1;
+  .time{font-size:13vmin;font-weight:300;line-height:0.9;letter-spacing:-0.02em;}
+  .time .ampm{font-size:4vmin;color:#8ea3b8;font-weight:400;margin-left:1.2vmin;letter-spacing:0;}
+  .date{font-size:4.2vmin;color:#8ea3b8;margin-top:0.6vmin;}
+  .wx{
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    text-align:right;
+  }
+  .wx-icon{font-size:11vmin;line-height:1;margin-right:2.4vmin;}
+  .wx-temp{font-size:9vmin;font-weight:300;line-height:0.9;}
+  .wx-temp .deg{color:#8ea3b8;}
+  .wx-cond{font-size:3.4vmin;color:#eef3f8;margin-top:0.4vmin;}
+  .wx-sub{font-size:2.7vmin;color:#8ea3b8;margin-top:0.4vmin;}
+
+  /* ---------- Feed panels ---------- */
+  .panel{
+    -webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    margin-top:2.6vmin;
+    min-height:0;
+  }
+  .phead{
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-align:baseline;-webkit-align-items:baseline;align-items:baseline;
+    -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
+    margin-bottom:1.4vmin;
+  }
+  .ptitle{font-size:3vmin;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#5ec8ff;}
+  .pnote{font-size:2.3vmin;color:#64748b;}
+  .list{
+    -webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;
+    overflow:hidden;
+    min-height:0;
+  }
+
+  /* HN items */
+  .hn{
+    padding:1.4vmin 0;
+    border-bottom:1px solid rgba(255,255,255,0.055);
+  }
+  .hn-title{
+    font-size:3vmin;line-height:1.25;color:#eef3f8;
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
+  }
+  .hn-meta{font-size:2.4vmin;color:#8ea3b8;margin-top:0.5vmin;}
+  .hn-meta .up{color:#ff8c5a;}
+  .hn-meta .cm{color:#5ec8ff;}
+  .hn-meta .dom{color:#64748b;}
+
+  /* GitHub items */
+  .gh{
+    display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    padding:1.3vmin 0;
+    border-bottom:1px solid rgba(255,255,255,0.055);
   }
-  .fc .d{font-size:3.6vmin;color:#8ea3b8;margin-bottom:1vmin;}
-  .fc .i{font-size:7vmin;line-height:1;margin-bottom:1vmin;}
-  .fc .t{font-size:3.8vmin;}
-  .fc .t .lo{color:#8ea3b8;}
+  .gh-repo{font-size:2.9vmin;color:#eef3f8;-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .gh-repo .owner{color:#64748b;}
+  .gh-tag{font-size:2.7vmin;color:#7ee0a0;margin:0 2.2vmin;white-space:nowrap;font-family:"SFMono-Regular",Consolas,monospace;}
+  .gh-time{font-size:2.5vmin;color:#8ea3b8;white-space:nowrap;min-width:9vmin;text-align:right;}
+
+  .empty{font-size:2.6vmin;color:#64748b;padding:1.4vmin 0;}
+
+  /* ---------- status ---------- */
   .status{
-    position:fixed;
-    bottom:2.5vmin;left:0;right:0;
-    text-align:center;
-    font-size:2.8vmin;
-    color:#8ea3b8;
-    opacity:0.6;
+    position:fixed;bottom:1.4vmin;left:0;right:0;text-align:center;
+    font-size:2.3vmin;color:#8ea3b8;opacity:0.55;
   }
-  .status .dot{display:inline-block;width:1.4vmin;height:1.4vmin;border-radius:50%;background:#49d17a;margin-right:1vmin;vertical-align:middle;}
+  .status .dot{display:inline-block;width:1.2vmin;height:1.2vmin;border-radius:50%;background:#49d17a;margin-right:0.9vmin;vertical-align:middle;}
   .status.off .dot{background:#e0624a;}
-  @media (orientation:portrait){
-    .wx-now{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;}
-    .wx-icon{margin-right:0;margin-bottom:2vmin;}
-    .wx-main{text-align:center;}
-    .time{font-size:30vmin;}
-  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="time" id="time">--:--</div>
-    <div class="date" id="date">&nbsp;</div>
-    <div class="weather" id="weather">
-      <div class="wx-now">
+
+    <div class="top">
+      <div class="tleft">
+        <div class="time" id="time">--:--</div>
+        <div class="date" id="date">&nbsp;</div>
+      </div>
+      <div class="wx" id="weather">
         <div class="wx-icon" id="wxIcon">&#9925;</div>
         <div class="wx-main">
           <div class="wx-temp"><span id="wxTemp">--</span><span class="deg">&#176;</span></div>
-          <div class="wx-cond" id="wxCond">Loading weather&hellip;</div>
+          <div class="wx-cond" id="wxCond">Loading&hellip;</div>
           <div class="wx-sub" id="wxSub">&nbsp;</div>
         </div>
       </div>
-      <div class="forecast" id="forecast"></div>
     </div>
+
+    <div class="panel" id="hnPanel">
+      <div class="phead"><div class="ptitle">Hacker News</div><div class="pnote" id="hnNote">&nbsp;</div></div>
+      <div class="list" id="hnList"><div class="empty">Loading&hellip;</div></div>
+    </div>
+
+    <div class="panel" id="ghPanel">
+      <div class="phead"><div class="ptitle">GitHub Releases</div><div class="pnote" id="ghNote">&nbsp;</div></div>
+      <div class="list" id="ghList"><div class="empty">Loading&hellip;</div></div>
+    </div>
+
   </div>
   <div class="status" id="status"><span class="dot"></span><span id="statusText">Starting&hellip;</span></div>
 
 <script>
 /* ============================================================
-   CONFIG — edit these, then re-push the file.
+   CONFIG  — edit these, then re-publish (see the guide).
    ============================================================ */
 var CONFIG = {
+  /* clock + weather */
   USE_24H: false,
   SHOW_SECONDS: false,
-  TEMP_UNIT: "fahrenheit",   /* "fahrenheit" or "celsius" */
-  LAT: null,                 /* set to pin a location, else auto by IP */
-  LON: null,
-  CITY: null,
-  WEATHER_REFRESH_MIN: 15
+  TEMP_UNIT: "fahrenheit",      /* "fahrenheit" or "celsius" */
+  LAT: null, LON: null, CITY: null,  /* set to pin a location, else auto by IP */
+  WEATHER_REFRESH_MIN: 15,
+
+  /* Hacker News */
+  SHOW_HN: true,
+  HN_COUNT: 8,
+  HN_REFRESH_MIN: 10,
+
+  /* GitHub releases — any "owner/repo", edit freely */
+  SHOW_GITHUB: true,
+  GITHUB_REPOS: [
+    "microsoft/vscode",
+    "ollama/ollama",
+    "ggml-org/llama.cpp",
+    "oven-sh/bun",
+    "denoland/deno",
+    "cli/cli",
+    "ghostty-org/ghostty",
+    "home-assistant/core"
+  ],
+  GITHUB_REFRESH_MIN: 30
 };
 
-var WMO = {
-  0:["\u2600\uFE0F","Clear"],1:["\uD83C\uDF24\uFE0F","Mostly clear"],2:["\u26C5","Partly cloudy"],3:["\u2601\uFE0F","Overcast"],
-  45:["\uD83C\uDF2B\uFE0F","Fog"],48:["\uD83C\uDF2B\uFE0F","Rime fog"],
-  51:["\uD83C\uDF26\uFE0F","Light drizzle"],53:["\uD83C\uDF26\uFE0F","Drizzle"],55:["\uD83C\uDF27\uFE0F","Heavy drizzle"],
-  56:["\uD83C\uDF27\uFE0F","Freezing drizzle"],57:["\uD83C\uDF27\uFE0F","Freezing drizzle"],
-  61:["\uD83C\uDF26\uFE0F","Light rain"],63:["\uD83C\uDF27\uFE0F","Rain"],65:["\uD83C\uDF27\uFE0F","Heavy rain"],
-  66:["\uD83C\uDF27\uFE0F","Freezing rain"],67:["\uD83C\uDF27\uFE0F","Freezing rain"],
-  71:["\uD83C\uDF28\uFE0F","Light snow"],73:["\uD83C\uDF28\uFE0F","Snow"],75:["\u2744\uFE0F","Heavy snow"],77:["\uD83C\uDF28\uFE0F","Snow grains"],
-  80:["\uD83C\uDF26\uFE0F","Light showers"],81:["\uD83C\uDF27\uFE0F","Showers"],82:["\u26C8\uFE0F","Violent showers"],
-  85:["\uD83C\uDF28\uFE0F","Snow showers"],86:["\u2744\uFE0F","Snow showers"],
-  95:["\u26C8\uFE0F","Thunderstorm"],96:["\u26C8\uFE0F","Thunderstorm, hail"],99:["\u26C8\uFE0F","Thunderstorm, hail"]
-};
-function wmo(c){ return WMO[c] || ["\uD83C\uDF21\uFE0F","\u2014"]; }
-
-var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-var DAYS3=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
-
+/* ---------- shared helpers ---------- */
+function $(id){ return document.getElementById(id); }
 function pad(n){ return (n<10?"0":"")+n; }
-function tickClock(){
-  var d=new Date();
-  var h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
-  var ampm="";
-  if(!CONFIG.USE_24H){
-    ampm = h>=12 ? "PM" : "AM";
-    h = h%12; if(h===0) h=12;
-  }
-  var t = (CONFIG.USE_24H?pad(h):h) + ":" + pad(m) + (CONFIG.SHOW_SECONDS?(":"+pad(s)):"");
-  document.getElementById("time").innerHTML = t + (ampm?('<span class="ampm">'+ampm+'</span>'):"");
-  document.getElementById("date").firstChild && (document.getElementById("date").textContent = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate());
-  document.getElementById("date").textContent = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
-}
 
-function getJSON(url, cb, err){
+function getJSON(url, cb, err, headers){
   try{
     var x=new XMLHttpRequest();
     x.open("GET",url,true);
     x.timeout=15000;
+    if(headers){ for(var k in headers){ if(headers.hasOwnProperty(k)){ try{ x.setRequestHeader(k,headers[k]); }catch(e){} } } }
     x.onreadystatechange=function(){
       if(x.readyState===4){
-        if(x.status>=200 && x.status<300){
-          try{ cb(JSON.parse(x.responseText)); }catch(e){ if(err)err(e); }
-        } else { if(err)err(new Error("HTTP "+x.status)); }
+        if(x.status>=200 && x.status<300){ try{ cb(JSON.parse(x.responseText)); }catch(e){ if(err)err(e); } }
+        else { if(err)err(new Error("HTTP "+x.status)); }
       }
     };
     x.ontimeout=function(){ if(err)err(new Error("timeout")); };
@@ -181,65 +191,133 @@ function getJSON(url, cb, err){
   }catch(e){ if(err)err(e); }
 }
 
-function setStatus(ok,text){
-  document.getElementById("status").className = "status" + (ok?"":" off");
-  document.getElementById("statusText").textContent = text;
+function ago(then){
+  var s=Math.floor((Date.now()-then)/1000);
+  if(s<60) return s+"s";
+  var m=Math.floor(s/60); if(m<60) return m+"m";
+  var h=Math.floor(m/60); if(h<24) return h+"h";
+  var d=Math.floor(h/24); if(d<30) return d+"d";
+  var mo=Math.floor(d/30); if(mo<12) return mo+"mo";
+  return Math.floor(mo/12)+"y";
+}
+function domainOf(url){
+  if(!url) return "";
+  var m=(""+url).match(/^https?:\/\/([^\/]+)/i);
+  if(!m) return "";
+  return m[1].replace(/^www\./,"");
+}
+function esc(s){ return (""+s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+/* ---------- clock ---------- */
+var DAYS3=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MON3=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function tickClock(){
+  var d=new Date();
+  var h=d.getHours(), m=d.getMinutes(), s=d.getSeconds(), ampm="";
+  if(!CONFIG.USE_24H){ ampm = h>=12?"PM":"AM"; h=h%12; if(h===0)h=12; }
+  var t=(CONFIG.USE_24H?pad(h):h)+":"+pad(m)+(CONFIG.SHOW_SECONDS?(":"+pad(s)):"");
+  $("time").innerHTML=t+(ampm?('<span class="ampm">'+ampm+'</span>'):"");
+  $("date").textContent=DAYS3[d.getDay()]+", "+MON3[d.getMonth()]+" "+d.getDate();
 }
 
-var loc = { lat:CONFIG.LAT, lon:CONFIG.LON, city:CONFIG.CITY };
-
+/* ---------- weather ---------- */
+var WMO={0:["\u2600\uFE0F","Clear"],1:["\uD83C\uDF24\uFE0F","Mostly clear"],2:["\u26C5","Partly cloudy"],3:["\u2601\uFE0F","Overcast"],45:["\uD83C\uDF2B\uFE0F","Fog"],48:["\uD83C\uDF2B\uFE0F","Rime fog"],51:["\uD83C\uDF26\uFE0F","Light drizzle"],53:["\uD83C\uDF26\uFE0F","Drizzle"],55:["\uD83C\uDF27\uFE0F","Heavy drizzle"],56:["\uD83C\uDF27\uFE0F","Freezing drizzle"],57:["\uD83C\uDF27\uFE0F","Freezing drizzle"],61:["\uD83C\uDF26\uFE0F","Light rain"],63:["\uD83C\uDF27\uFE0F","Rain"],65:["\uD83C\uDF27\uFE0F","Heavy rain"],66:["\uD83C\uDF27\uFE0F","Freezing rain"],67:["\uD83C\uDF27\uFE0F","Freezing rain"],71:["\uD83C\uDF28\uFE0F","Light snow"],73:["\uD83C\uDF28\uFE0F","Snow"],75:["\u2744\uFE0F","Heavy snow"],77:["\uD83C\uDF28\uFE0F","Snow grains"],80:["\uD83C\uDF26\uFE0F","Light showers"],81:["\uD83C\uDF27\uFE0F","Showers"],82:["\u26C8\uFE0F","Violent showers"],85:["\uD83C\uDF28\uFE0F","Snow showers"],86:["\u2744\uFE0F","Snow showers"],95:["\u26C8\uFE0F","Thunderstorm"],96:["\u26C8\uFE0F","Thunderstorm, hail"],99:["\u26C8\uFE0F","Thunderstorm, hail"]};
+function wmo(c){ return WMO[c]||["\uD83C\uDF21\uFE0F","\u2014"]; }
+var loc={lat:CONFIG.LAT,lon:CONFIG.LON,city:CONFIG.CITY};
 function resolveLocation(done){
-  if(loc.lat!=null && loc.lon!=null){ done(); return; }
-  getJSON("https://ipapi.co/json/", function(j){
-    loc.lat = j.latitude; loc.lon = j.longitude;
-    if(!loc.city) loc.city = j.city || "";
-    done();
-  }, function(){ done(); });
+  if(loc.lat!=null&&loc.lon!=null){ done(); return; }
+  getJSON("https://ipapi.co/json/",function(j){ loc.lat=j.latitude; loc.lon=j.longitude; if(!loc.city)loc.city=j.city||""; done(); },function(){ done(); });
 }
-
 function loadWeather(){
   resolveLocation(function(){
-    if(loc.lat==null || loc.lon==null){ setStatus(false,"No location / offline"); return; }
-    var u = "https://api.open-meteo.com/v1/forecast"
-      + "?latitude="+loc.lat+"&longitude="+loc.lon
-      + "&current=temperature_2m,apparent_temperature,weather_code"
-      + "&daily=weather_code,temperature_2m_max,temperature_2m_min"
-      + "&temperature_unit="+CONFIG.TEMP_UNIT
-      + "&timezone=auto&forecast_days=4";
-    getJSON(u, function(j){
+    if(loc.lat==null||loc.lon==null){ setStatus(false,"No location"); return; }
+    var u="https://api.open-meteo.com/v1/forecast?latitude="+loc.lat+"&longitude="+loc.lon
+      +"&current=temperature_2m,apparent_temperature,weather_code"
+      +"&daily=weather_code,temperature_2m_max,temperature_2m_min"
+      +"&temperature_unit="+CONFIG.TEMP_UNIT+"&timezone=auto&forecast_days=1";
+    getJSON(u,function(j){
       try{
-        var cur=j.current;
-        var ci=wmo(cur.weather_code);
-        document.getElementById("wxIcon").innerHTML = ci[0];
-        document.getElementById("wxTemp").textContent = Math.round(cur.temperature_2m);
-        document.getElementById("wxCond").textContent = ci[1];
-        var feels = Math.round(cur.apparent_temperature);
-        var sub = "Feels " + feels + "\u00B0";
-        if(loc.city) sub += "  \u00B7  " + loc.city;
-        document.getElementById("wxSub").innerHTML = sub;
-        var fc=document.getElementById("forecast"); fc.innerHTML="";
-        var dd=j.daily;
-        for(var i=1;i<=3 && i<dd.time.length;i++){
-          var dt=new Date(dd.time[i]+"T00:00:00");
-          var ic=wmo(dd.weather_code[i]);
-          var cell=document.createElement("div"); cell.className="fc";
-          cell.innerHTML='<div class="d">'+DAYS3[dt.getDay()]+'</div>'
-            +'<div class="i">'+ic[0]+'</div>'
-            +'<div class="t">'+Math.round(dd.temperature_2m_max[i])+'\u00B0 <span class="lo">'+Math.round(dd.temperature_2m_min[i])+'\u00B0</span></div>';
-          fc.appendChild(cell);
-        }
-        var now=new Date();
-        setStatus(true,"Updated "+(CONFIG.USE_24H?pad(now.getHours()):((now.getHours()%12)||12))+":"+pad(now.getMinutes()));
-      }catch(e){ setStatus(false,"Weather parse error"); }
-    }, function(){ setStatus(false,"Weather unavailable (offline?)"); });
+        var cur=j.current, ci=wmo(cur.weather_code);
+        $("wxIcon").innerHTML=ci[0];
+        $("wxTemp").textContent=Math.round(cur.temperature_2m);
+        $("wxCond").textContent=ci[1];
+        var sub="Feels "+Math.round(cur.apparent_temperature)+"\u00B0";
+        if(j.daily&&j.daily.temperature_2m_max){ sub+="  \u00B7  H"+Math.round(j.daily.temperature_2m_max[0])+"\u00B0 L"+Math.round(j.daily.temperature_2m_min[0])+"\u00B0"; }
+        if(loc.city) sub=(loc.city)+"  \u00B7  "+sub;
+        $("wxSub").innerHTML=esc(sub);
+        touch();
+      }catch(e){ setStatus(false,"Weather error"); }
+    },function(){ setStatus(false,"Weather offline"); });
   });
 }
 
-tickClock();
-setInterval(tickClock, 1000);
-loadWeather();
-setInterval(loadWeather, CONFIG.WEATHER_REFRESH_MIN*60*1000);
-window.addEventListener("online", loadWeather);
+/* ---------- Hacker News (Algolia front page, one request) ---------- */
+function loadHN(){
+  if(!CONFIG.SHOW_HN) return;
+  var u="https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage="+CONFIG.HN_COUNT;
+  getJSON(u,function(j){
+    var hits=(j&&j.hits)||[], html="", i, n=Math.min(hits.length,CONFIG.HN_COUNT);
+    if(n===0){ $("hnList").innerHTML='<div class="empty">No stories.</div>'; return; }
+    for(i=0;i<n;i++){
+      var it=hits[i];
+      var pts=it.points||0, cm=it.num_comments||0, dom=domainOf(it.url);
+      html+='<div class="hn"><div class="hn-title">'+esc(it.title||"(untitled)")+'</div>'
+          +'<div class="hn-meta"><span class="up">&#9650; '+pts+'</span> &nbsp; <span class="cm">&#128172; '+cm+'</span>'
+          +(dom?(' &nbsp; <span class="dom">'+esc(dom)+'</span>'):"")+'</div></div>';
+    }
+    $("hnList").innerHTML=html;
+    $("hnNote").textContent="updated "+nowHM();
+    touch();
+  },function(){ $("hnNote").textContent="offline"; });
+}
+
+/* ---------- GitHub latest releases ---------- */
+var ghData={};   /* repo -> {tag, when} or null */
+function renderGH(){
+  var repos=CONFIG.GITHUB_REPOS, html="", i, shown=0;
+  for(i=0;i<repos.length;i++){
+    var r=repos[i], d=ghData[r];
+    if(d===undefined) continue;            /* not fetched yet */
+    if(d===null) continue;                 /* no release / error */
+    var parts=r.split("/"), owner=parts[0], name=parts[1]||r;
+    html+='<div class="gh"><div class="gh-repo"><span class="owner">'+esc(owner)+'/</span>'+esc(name)+'</div>'
+        +'<div class="gh-tag">'+esc(d.tag)+'</div>'
+        +'<div class="gh-time">'+ago(d.when)+'</div></div>';
+    shown++;
+  }
+  $("ghList").innerHTML = shown? html : '<div class="empty">No releases yet&hellip;</div>';
+}
+function loadGitHub(){
+  if(!CONFIG.SHOW_GITHUB) return;
+  var repos=CONFIG.GITHUB_REPOS, i;
+  var hdr={"Accept":"application/vnd.github+json"};
+  for(i=0;i<repos.length;i++){
+    (function(repo){
+      getJSON("https://api.github.com/repos/"+repo+"/releases/latest",function(j){
+        var tag=j.tag_name||j.name||"?";
+        var when=j.published_at?(new Date(j.published_at)).getTime():Date.now();
+        ghData[repo]={tag:tag,when:when};
+        renderGH(); $("ghNote").textContent="updated "+nowHM(); touch();
+      },function(e){
+        if(ghData[repo]===undefined) ghData[repo]=null;  /* keep old data if we had it */
+        renderGH();
+        if((""+e).indexOf("403")>=0) $("ghNote").textContent="rate-limited";
+      },hdr);
+    })(repos[i]);
+  }
+}
+
+/* ---------- status ---------- */
+function nowHM(){ var d=new Date(); var h=CONFIG.USE_24H?pad(d.getHours()):((d.getHours()%12)||12); return h+":"+pad(d.getMinutes()); }
+function setStatus(ok,text){ $("status").className="status"+(ok?"":" off"); $("statusText").textContent=text; }
+function touch(){ setStatus(true,"Updated "+nowHM()); }
+
+/* ---------- boot ---------- */
+tickClock(); setInterval(tickClock,1000);
+loadWeather(); setInterval(loadWeather, CONFIG.WEATHER_REFRESH_MIN*60*1000);
+if(CONFIG.SHOW_HN){ loadHN(); setInterval(loadHN, CONFIG.HN_REFRESH_MIN*60*1000); } else { $("hnPanel").style.display="none"; }
+if(CONFIG.SHOW_GITHUB){ loadGitHub(); setInterval(loadGitHub, CONFIG.GITHUB_REFRESH_MIN*60*1000); } else { $("ghPanel").style.display="none"; }
+window.addEventListener("online", function(){ loadWeather(); loadHN(); loadGitHub(); });
 </script>
 </body>
 </html>
