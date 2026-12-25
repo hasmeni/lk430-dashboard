@@ -55,6 +55,8 @@
     margin-top:2.6vmin;
     min-height:0;
   }
+  #hnPanel{-webkit-box-flex:1;-webkit-flex:1.5 1 0;flex:1.5 1 0;}
+  #ghPanel{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;}
   .phead{
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-align:baseline;-webkit-align-items:baseline;align-items:baseline;
@@ -71,14 +73,14 @@
 
   /* HN items */
   .hn{
-    padding:1.4vmin 0;
+    padding:1.15vmin 0;
     border-bottom:1px solid rgba(255,255,255,0.055);
   }
   .hn-title{
-    font-size:3vmin;line-height:1.25;color:#eef3f8;
+    font-size:2.75vmin;line-height:1.22;color:#eef3f8;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
-  .hn-meta{font-size:2.4vmin;color:#8ea3b8;margin-top:0.5vmin;}
+  .hn-meta{font-size:2.2vmin;color:#8ea3b8;margin-top:0.4vmin;}
   .hn-meta .up{color:#ff8c5a;}
   .hn-meta .cm{color:#5ec8ff;}
   .hn-meta .dom{color:#64748b;}
@@ -87,10 +89,10 @@
   .gh{
     display:-webkit-box;display:-webkit-flex;display:flex;
     -webkit-box-align:center;-webkit-align-items:center;align-items:center;
-    padding:1.3vmin 0;
+    padding:1.05vmin 0;
     border-bottom:1px solid rgba(255,255,255,0.055);
   }
-  .gh-repo{font-size:2.9vmin;color:#eef3f8;-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+  .gh-repo{font-size:2.7vmin;color:#eef3f8;-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
   .gh-repo .owner{color:#64748b;}
   .gh-tag{font-size:2.7vmin;color:#7ee0a0;margin:0 2.2vmin;white-space:nowrap;font-family:"SFMono-Regular",Consolas,monospace;}
   .gh-time{font-size:2.5vmin;color:#8ea3b8;white-space:nowrap;min-width:9vmin;text-align:right;}
@@ -151,7 +153,7 @@ var CONFIG = {
 
   /* Hacker News */
   SHOW_HN: true,
-  HN_COUNT: 8,
+  HN_COUNT: 6,
   HN_REFRESH_MIN: 10,
 
   /* GitHub releases — any "owner/repo", edit freely */
