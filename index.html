@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Wall Dashboard</title>
+<style>
+  /* ---- Chrome-38-safe CSS: NO custom properties (var), NO oklch, NO container queries ---- */
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    background:#0b0f14;
+    background:-webkit-radial-gradient(50% 0%, 130% 100%, #121923 0%, #0b0f14 70%);
+    background:radial-gradient(130% 100% at 50% 0%, #121923 0%, #0b0f14 70%);
+    color:#eef3f8;
+    font-family:-apple-system,"Roboto","Segoe UI",sans-serif;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+    -webkit-user-select:none;user-select:none;
+  }
+  .wrap{
+    height:100%;
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    padding:5vmin;
+    text-align:center;
+  }
+  .time{
+    font-size:26vmin;
+    font-weight:300;
+    line-height:0.95;
+    letter-spacing:-0.02em;
+  }
+  .time .ampm{font-size:7vmin;color:#8ea3b8;font-weight:400;margin-left:2vmin;letter-spacing:0;}
+  .date{
+    margin-top:1.5vmin;
+    font-size:6.5vmin;
+    font-weight:400;
+    color:#8ea3b8;
+  }
+  .weather{
+    margin-top:6vmin;
+    width:100%;
+    max-width:900px;
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:4vmin;
+    padding:4.5vmin 5vmin;
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  }
+  .wx-now{
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+  }
+  .wx-icon{font-size:17vmin;line-height:1;margin-right:5vmin;}
+  .wx-main{text-align:left;}
+  .wx-temp{font-size:15vmin;font-weight:300;line-height:0.9;}
+  .wx-temp .deg{color:#8ea3b8;}
+  .wx-cond{font-size:5.5vmin;color:#eef3f8;margin-top:0.5vmin;}
+  .wx-sub{font-size:4vmin;color:#8ea3b8;margin-top:1vmin;}
+  .wx-sub b{color:#eef3f8;font-weight:500;}
+  .forecast{
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;
+    border-top:1px solid rgba(255,255,255,0.08);
+    margin-top:3.5vmin;
+    padding-top:3.5vmin;
+  }
+  .fc{
+    -webkit-box-flex:1;-webkit-flex:1;flex:1;
+    display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;
+  }
+  .fc .d{font-size:3.6vmin;color:#8ea3b8;margin-bottom:1vmin;}
+  .fc .i{font-size:7vmin;line-height:1;margin-bottom:1vmin;}
+  .fc .t{font-size:3.8vmin;}
+  .fc .t .lo{color:#8ea3b8;}
+  .status{
+    position:fixed;
+    bottom:2.5vmin;left:0;right:0;
+    text-align:center;
+    font-size:2.8vmin;
+    color:#8ea3b8;
+    opacity:0.6;
+  }
+  .status .dot{display:inline-block;width:1.4vmin;height:1.4vmin;border-radius:50%;background:#49d17a;margin-right:1vmin;vertical-align:middle;}
+  .status.off .dot{background:#e0624a;}
+  @media (orientation:portrait){
+    .wx-now{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;}
+    .wx-icon{margin-right:0;margin-bottom:2vmin;}
+    .wx-main{text-align:center;}
+    .time{font-size:30vmin;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="time" id="time">--:--</div>
+    <div class="date" id="date">&nbsp;</div>
+    <div class="weather" id="weather">
+      <div class="wx-now">
+        <div class="wx-icon" id="wxIcon">&#9925;</div>
+        <div class="wx-main">
+          <div class="wx-temp"><span id="wxTemp">--</span><span class="deg">&#176;</span></div>
+          <div class="wx-cond" id="wxCond">Loading weather&hellip;</div>
+          <div class="wx-sub" id="wxSub">&nbsp;</div>
+        </div>
+      </div>
+      <div class="forecast" id="forecast"></div>
+    </div>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">Starting&hellip;</span></div>
+
+<script>
+/* ============================================================
+   CONFIG — edit these, then re-push the file.
+   ============================================================ */
+var CONFIG = {
+  USE_24H: false,
+  SHOW_SECONDS: false,
+  TEMP_UNIT: "fahrenheit",   /* "fahrenheit" or "celsius" */
+  LAT: null,                 /* set to pin a location, else auto by IP */
+  LON: null,
+  CITY: null,
+  WEATHER_REFRESH_MIN: 15
+};
+
+var WMO = {
+  0:["\u2600\uFE0F","Clear"],1:["\uD83C\uDF24\uFE0F","Mostly clear"],2:["\u26C5","Partly cloudy"],3:["\u2601\uFE0F","Overcast"],
+  45:["\uD83C\uDF2B\uFE0F","Fog"],48:["\uD83C\uDF2B\uFE0F","Rime fog"],
+  51:["\uD83C\uDF26\uFE0F","Light drizzle"],53:["\uD83C\uDF26\uFE0F","Drizzle"],55:["\uD83C\uDF27\uFE0F","Heavy drizzle"],
+  56:["\uD83C\uDF27\uFE0F","Freezing drizzle"],57:["\uD83C\uDF27\uFE0F","Freezing drizzle"],
+  61:["\uD83C\uDF26\uFE0F","Light rain"],63:["\uD83C\uDF27\uFE0F","Rain"],65:["\uD83C\uDF27\uFE0F","Heavy rain"],
+  66:["\uD83C\uDF27\uFE0F","Freezing rain"],67:["\uD83C\uDF27\uFE0F","Freezing rain"],
+  71:["\uD83C\uDF28\uFE0F","Light snow"],73:["\uD83C\uDF28\uFE0F","Snow"],75:["\u2744\uFE0F","Heavy snow"],77:["\uD83C\uDF28\uFE0F","Snow grains"],
+  80:["\uD83C\uDF26\uFE0F","Light showers"],81:["\uD83C\uDF27\uFE0F","Showers"],82:["\u26C8\uFE0F","Violent showers"],
+  85:["\uD83C\uDF28\uFE0F","Snow showers"],86:["\u2744\uFE0F","Snow showers"],
+  95:["\u26C8\uFE0F","Thunderstorm"],96:["\u26C8\uFE0F","Thunderstorm, hail"],99:["\u26C8\uFE0F","Thunderstorm, hail"]
+};
+function wmo(c){ return WMO[c] || ["\uD83C\uDF21\uFE0F","\u2014"]; }
+
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var DAYS3=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function pad(n){ return (n<10?"0":"")+n; }
+function tickClock(){
+  var d=new Date();
+  var h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  var ampm="";
+  if(!CONFIG.USE_24H){
+    ampm = h>=12 ? "PM" : "AM";
+    h = h%12; if(h===0) h=12;
+  }
+  var t = (CONFIG.USE_24H?pad(h):h) + ":" + pad(m) + (CONFIG.SHOW_SECONDS?(":"+pad(s)):"");
+  document.getElementById("time").innerHTML = t + (ampm?('<span class="ampm">'+ampm+'</span>'):"");
+  document.getElementById("date").firstChild && (document.getElementById("date").textContent = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate());
+  document.getElementById("date").textContent = DAYS[d.getDay()] + ", " + MONTHS[d.getMonth()] + " " + d.getDate();
+}
+
+function getJSON(url, cb, err){
+  try{
+    var x=new XMLHttpRequest();
+    x.open("GET",url,true);
+    x.timeout=15000;
+    x.onreadystatechange=function(){
+      if(x.readyState===4){
+        if(x.status>=200 && x.status<300){
+          try{ cb(JSON.parse(x.responseText)); }catch(e){ if(err)err(e); }
+        } else { if(err)err(new Error("HTTP "+x.status)); }
+      }
+    };
+    x.ontimeout=function(){ if(err)err(new Error("timeout")); };
+    x.onerror=function(){ if(err)err(new Error("network")); };
+    x.send();
+  }catch(e){ if(err)err(e); }
+}
+
+function setStatus(ok,text){
+  document.getElementById("status").className = "status" + (ok?"":" off");
+  document.getElementById("statusText").textContent = text;
+}
+
+var loc = { lat:CONFIG.LAT, lon:CONFIG.LON, city:CONFIG.CITY };
+
+function resolveLocation(done){
+  if(loc.lat!=null && loc.lon!=null){ done(); return; }
+  getJSON("https://ipapi.co/json/", function(j){
+    loc.lat = j.latitude; loc.lon = j.longitude;
+    if(!loc.city) loc.city = j.city || "";
+    done();
+  }, function(){ done(); });
+}
+
+function loadWeather(){
+  resolveLocation(function(){
+    if(loc.lat==null || loc.lon==null){ setStatus(false,"No location / offline"); return; }
+    var u = "https://api.open-meteo.com/v1/forecast"
+      + "?latitude="+loc.lat+"&longitude="+loc.lon
+      + "&current=temperature_2m,apparent_temperature,weather_code"
+      + "&daily=weather_code,temperature_2m_max,temperature_2m_min"
+      + "&temperature_unit="+CONFIG.TEMP_UNIT
+      + "&timezone=auto&forecast_days=4";
+    getJSON(u, function(j){
+      try{
+        var cur=j.current;
+        var ci=wmo(cur.weather_code);
+        document.getElementById("wxIcon").innerHTML = ci[0];
+        document.getElementById("wxTemp").textContent = Math.round(cur.temperature_2m);
+        document.getElementById("wxCond").textContent = ci[1];
+        var feels = Math.round(cur.apparent_temperature);
+        var sub = "Feels " + feels + "\u00B0";
+        if(loc.city) sub += "  \u00B7  " + loc.city;
+        document.getElementById("wxSub").innerHTML = sub;
+        var fc=document.getElementById("forecast"); fc.innerHTML="";
+        var dd=j.daily;
+        for(var i=1;i<=3 && i<dd.time.length;i++){
+          var dt=new Date(dd.time[i]+"T00:00:00");
+          var ic=wmo(dd.weather_code[i]);
+          var cell=document.createElement("div"); cell.className="fc";
+          cell.innerHTML='<div class="d">'+DAYS3[dt.getDay()]+'</div>'
+            +'<div class="i">'+ic[0]+'</div>'
+            +'<div class="t">'+Math.round(dd.temperature_2m_max[i])+'\u00B0 <span class="lo">'+Math.round(dd.temperature_2m_min[i])+'\u00B0</span></div>';
+          fc.appendChild(cell);
+        }
+        var now=new Date();
+        setStatus(true,"Updated "+(CONFIG.USE_24H?pad(now.getHours()):((now.getHours()%12)||12))+":"+pad(now.getMinutes()));
+      }catch(e){ setStatus(false,"Weather parse error"); }
+    }, function(){ setStatus(false,"Weather unavailable (offline?)"); });
+  });
+}
+
+tickClock();
+setInterval(tickClock, 1000);
+loadWeather();
+setInterval(loadWeather, CONFIG.WEATHER_REFRESH_MIN*60*1000);
+window.addEventListener("online", loadWeather);
+</script>
+</body>
+</html>
